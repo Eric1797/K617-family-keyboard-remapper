@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⌨️ K617 Family Keyboard Remapper
+# K617 Family Keyboard Remapper
 
 **Remap every key — including `Fn` — on Redragon K617 and other BYK916 / SH68F90A 60% keyboards.**
 No firmware flashing. Edit the vendor's `cfg.ini` by hand, or use the built-in web editor.
@@ -16,7 +16,7 @@ No firmware flashing. Edit the vendor's `cfg.ini` by hand, or use the built-in w
 ![MCU](https://img.shields.io/badge/MCU-BYK916%20%2F%20SH68F90A-informational?style=flat-square)
 ![Tested](https://img.shields.io/badge/tested%20on-Redragon%20K617%20Fizz-red?style=flat-square)
 
-[Live tool](https://remapper.fxcore.me) · [Features](#-features) · [Quick start](#-quick-start) · [Compatible keyboards](#-compatible-keyboards) · [Manual method](#%EF%B8%8F-manual-method-edit-cfgini) · [Known issues](#%EF%B8%8F-known-issues) · [Hex codes](#-key-hex-codes)
+[Live tool](https://remapper.fxcore.me) · [Features](#features) · [Quick start](#quick-start) · [Compatible keyboards](#compatible-keyboards) · [Manual method](#manual-method-edit-cfgini) · [Known issues](#known-issues) · [Hex codes](#key-hex-codes)
 
 <img src="docs/screenshot-dark.png" alt="Web remapper, dark theme" width="860">
 
@@ -24,25 +24,25 @@ No firmware flashing. Edit the vendor's `cfg.ini` by hand, or use the built-in w
 
 ---
 
-## ✨ Features
+## Features
 
-- 🎹 **Remap any key** on both layers: the **main layer** and the **`Fn` layer**
-- 🔁 **Move `Fn` anywhere** (e.g. `CapsLock` → `Fn`) and add or change `Fn`-layer shortcuts
-- 🖱️ **Visual 61-key editor**: click a key, pick an action, done. Every key shows its `Kxx` number
-- 🎨 **Colour-coded layers**: orange = main-layer remap, green = `Fn`-layer remap
-- 📚 **Presets** for letters, numbers, media/volume, arrows and navigation, system keys, modifiers and F-keys, or type a **custom hex code**
-- ↶ **Undo / redo**, per-key **clear**, and a console log of every change
-- 📂 **Load** your own `cfg.ini`, or a ready-made mod file like [`k617_mods.txt`](k617_mods.txt)
-- 💾 **Compile & download** a patched `cfg.ini` in one click
-- 🔒 **Runs in your browser**: the page makes no upload requests, so your config stays on your machine
-- 🌗 **Light and dark theme**
-- 📖 Full hex-code reference and a hand-editing guide for everything the UI doesn't cover
+- **Remap any key** on both layers: the **main layer** and the **`Fn` layer**
+- **Move `Fn` anywhere** (e.g. `CapsLock` → `Fn`) and add or change `Fn`-layer shortcuts
+- **Visual 61-key editor**: click a key, pick an action, done. Every key shows its `Kxx` number
+- **Colour-coded layers**: orange = main-layer remap, green = `Fn`-layer remap
+- **Presets** for letters, numbers, media/volume, arrows and navigation, system keys, modifiers and F-keys, or type a **custom hex code**
+- **Undo / redo**, per-key **clear**, and a console log of every change
+- **Load** your own `cfg.ini`, or a ready-made mod file like [`k617_mods.txt`](k617_mods.txt)
+- **Compile & download** a patched `cfg.ini` in one click
+- **Runs in your browser**: the page makes no upload requests, so your config stays on your machine
+- **Light and dark theme**
+- Full hex-code reference and a hand-editing guide for everything the UI doesn't cover
 
 <div align="center">
 <img src="docs/screenshot-light.png" alt="Web remapper, light theme" width="860">
 </div>
 
-## 🚀 Quick start
+## Quick start
 
 > [!IMPORTANT]
 > **Back up your stock `cfg.ini` first.** It lives in the install folder of your keyboard's OEM software.
@@ -56,22 +56,22 @@ No firmware flashing. Edit the vendor's `cfg.ini` by hand, or use the built-in w
 > [!NOTE]
 > The OEM software's **APPLY** button does *not* apply `cfg.ini` changes. Use **RESTORE**.
 
-## ⌨️ Compatible keyboards
+## Compatible keyboards
 
 | Keyboard | Status |
 |---|---|
-| Redragon K617 Fizz (BYK916 MCU) | ✅ Tested by the author |
-| Eyooso Z-11 (K617 clone) | ✅ Same board; `cfg.ini` and software are interchangeable |
-| HK Gaming GK61 (optical) | 🟢 Same `cfg.ini` structure (media / volume codes were taken from it) |
-| Cosmic Byte Themis | 🟢 Same `cfg.ini` structure |
-| Other GK6X / SK6X boards with the same OEM software | 🟡 Probably. Modify, try and test |
-| Boards with a different firmware (e.g. Redragon K630) | ❌ Not compatible with this method |
+| Redragon K617 Fizz (BYK916 MCU) | Tested by the author |
+| Eyooso Z-11 (K617 clone) | Works. Same board; `cfg.ini` and software are interchangeable |
+| HK Gaming GK61 (optical) | Likely works. Same `cfg.ini` structure (media / volume codes were taken from it) |
+| Cosmic Byte Themis | Likely works. Same `cfg.ini` structure |
+| Other GK6X / SK6X boards with the same OEM software | Possibly. Modify, try and test |
+| Boards with a different firmware (e.g. Redragon K630) | Not compatible with this method |
 
 **How to check yours:** open the keyboard software's install folder. If it has a `cfg.ini` with `[FN]` and `[KEY]` sections of `K1=…` to `K61=…` entries (see below), this method should work.
 
 Most of these boards use the **BYK916 / SH68F90A** MCU and ship near-identical OEM software with a different skin. For deeper changes, look at [SMK](https://github.com/carlossless/smk), which flashes custom firmware to BYK916 / BYK901 / SH68F90A boards. Back up the MCU flash first with [sinowealth-kb-tool](https://github.com/carlossless/sinowealth-kb-tool).
 
-## 🗺️ Key map
+## Key map
 
 Each physical key has a number `Kxx`. That number is what you remap in `cfg.ini`.
 
@@ -79,12 +79,12 @@ Each physical key has a number `Kxx`. That number is what you remap in `cfg.ini`
 <img src="docs/k-map.png" alt="60% keyboard K-map" width="760">
 </div>
 
-## 🛠️ Manual method: edit `cfg.ini`
+## Manual method: edit `cfg.ini`
 
 To remap a key you need three things:
 
 1. The key's number `Kxx` (from the map above).
-2. The hex code of the action you want (from the [hex reference](#-key-hex-codes)).
+2. The hex code of the action you want (from the [hex reference](#key-hex-codes)).
 3. The `cfg.ini` from the OEM software's install folder. **Make a backup.**
 
 <details>
@@ -140,7 +140,7 @@ All use the same `cfg.ini` structure and mapping format, so the method should wo
 
 </details>
 
-## ⚠️ Known issues
+## Known issues
 
 **`Fn` remapping exception.** You can map `Fn` to any key, but that key must have **no entry in the `[FN]` layer**. If it does, the keyboard cannot switch to `Fn` (see [octenite/redragonKB-remap#3](https://github.com/octenite/redragonKB-remap/issues/3)). Remove its `Fn`-layer mapping.
 
@@ -154,7 +154,7 @@ All use the same `cfg.ini` structure and mapping format, so the method should wo
 
 **Something went wrong?** A bad or conflicting `cfg.ini` can leave keys with no output. Put the stock `cfg.ini` back and press **RESTORE**. No backup? Reinstall the OEM software; it ships with the stock file. You can also reset the keyboard with its reset combo (`Fn` + `Esc` on the Redragon K617).
 
-## 🔢 Key hex codes
+## Key hex codes
 
 These are close to the Win32 [Virtual-Key Codes](https://learn.microsoft.com/en-us/windows/win32/inputdev/virtual-key-codes). Format: `{action}={hex code}`.
 
@@ -449,7 +449,7 @@ CHANGE BACKLIT RGB MODE[CUSTOM FUNCTION] = 0x09,0x00,0x0d000300
 
 </details>
 
-## 📁 Repository contents
+## Repository contents
 
 | File | What it is |
 |---|---|
@@ -458,13 +458,13 @@ CHANGE BACKLIT RGB MODE[CUSTOM FUNCTION] = 0x09,0x00,0x0d000300
 | [`k617_mods.txt`](k617_mods.txt) | Example `Fn`-layer preset: F-keys, arrows, Home/End, PgUp/PgDn, Ins/Del, volume, PrtSc and backlight controls |
 | [`docs/`](docs) | README images |
 
-## 🙏 Credits
+## Credits
 
 - [octenite](https://github.com/octenite) for the original [redragonKB-remap](https://github.com/octenite/redragonKB-remap) research
 - [den9995](https://github.com/den9995)
 - [carlossless/smk](https://github.com/carlossless/smk) and [sinowealth-kb-tool](https://github.com/carlossless/sinowealth-kb-tool) for the custom-firmware route
 
-## 📄 License
+## License
 
 [MIT](LICENSE) © 2026 Eric
 
