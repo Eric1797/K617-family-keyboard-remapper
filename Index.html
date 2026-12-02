@@ -29,6 +29,14 @@
             
             --text-main: #ffffff;
             --text-muted: #bdc3c7;
+
+            --case-bg: linear-gradient(180deg, #262626, #1b1b1b);
+            --case-border: #0f0f0f;
+            --key-top: #4d4d4d;
+            --key-bottom: #3d3d3d;
+            --key-edge: #262626;
+            --key-text: #f2f2f2;
+            --key-hover: #5a5a5a;
             
             --font-ui: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             --font-mono: 'Roboto', monospace;
@@ -43,6 +51,14 @@
             --text-muted: #555555;
             --input-bg: #f0f0f0;
             --input-text: #1a1a1a;
+
+            --case-bg: linear-gradient(180deg, #d4d4d4, #c2c2c2);
+            --case-border: #a8a8a8;
+            --key-top: #fbfbfb;
+            --key-bottom: #ececec;
+            --key-edge: #b5b5b5;
+            --key-text: #1a1a1a;
+            --key-hover: #ffffff;
         }
 
         * {
@@ -105,6 +121,10 @@
             display: grid;
             grid-template-columns: 1fr 340px;
             gap: 20px;
+        }
+
+        @media (max-width: 1150px) {
+            .app-container { grid-template-columns: minmax(0, 1fr); }
         }
 
         .quote-banner {
@@ -278,11 +298,17 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
 
+        /* Keyboard case */
         .keyboard {
             display: flex;
             flex-direction: column;
             gap: 7px;
             width: max-content;
+            padding: 14px;
+            background: var(--case-bg);
+            border: 1px solid var(--case-border);
+            border-radius: 14px;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
         }
 
         .row {
@@ -290,17 +316,22 @@
             gap: 7px;
         }
 
-        /* Keycaps */
+        /* Keycaps: lighter top face, thicker bottom edge */
         .key {
+            --cap-top: var(--key-top);
+            --cap-bottom: var(--key-bottom);
+            --cap-edge: var(--key-edge);
             position: relative;
-            background: #4a4a4a;
-            color: #ffffff;
-            border: 1px solid #333;
-            border-radius: 4px;
+            background: linear-gradient(180deg, var(--cap-top), var(--cap-bottom));
+            color: var(--key-text);
+            border: 1px solid var(--cap-edge);
+            border-bottom-width: 4px;
+            border-radius: 6px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            gap: 2px;
             font-size: 11px;
             font-family: var(--font-mono);
             font-weight: 600;
@@ -309,44 +340,42 @@
             width: 50px;
             height: 50px;
             text-align: center;
-            box-shadow: 0 2px 0 #222;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 1px 2px rgba(0,0,0,0.4);
+            transition: transform 0.08s ease, filter 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .key:hover { background: #5a5a5a; }
+        .key:hover { filter: brightness(1.12); }
+        .key:active { transform: translateY(1px); border-bottom-width: 3px; }
 
         .key.selected {
-            border: 2px solid var(--accent-teal) !important;
-            box-shadow: 0 0 8px var(--accent-teal);
+            outline: 2px solid var(--accent-teal);
+            outline-offset: 2px;
+            box-shadow: 0 0 10px var(--accent-teal);
         }
 
-        .key[id="key-K1"] { background: var(--accent-teal); color: #000; }
-        .key[id="key-K41"] { background: var(--accent-teal); color: #000; }
-        .key[id="key-K14"] { background: #34495e; }
+        /* Accent keys */
+        .key[id="key-K1"], .key[id="key-K41"] { --cap-top: #2fd1b0; --cap-bottom: #1aa88a; --cap-edge: #12735f; color: #062b23; }
+        .key[id="key-K14"] { --cap-top: #4a6580; --cap-bottom: #34495e; --cap-edge: #22303e; color: #fff; }
 
         /* FN Modified Keys -> GREEN */
-        .key.modified-fn {
-            background: var(--accent-green) !important;
-            color: #000000 !important;
-            font-weight: 700;
-        }
+        .key.modified-fn { --cap-top: #66cf67; --cap-bottom: var(--accent-green); --cap-edge: #2f7d30; color: #0b2a0b; font-weight: 700; }
 
         /* MAIN Modified Keys -> ORANGE */
-        .key.modified-main {
-            background: var(--accent-orange) !important;
-            color: #000000 !important;
-            font-weight: 700;
-        }
+        .key.modified-main { --cap-top: #f0974a; --cap-bottom: var(--accent-orange); --cap-edge: #a3540f; color: #2e1503; font-weight: 700; }
 
         /* Both Modified */
         .key.modified-both {
-            background: linear-gradient(135deg, var(--accent-orange) 50%, var(--accent-green) 50%) !important;
-            color: #000000 !important;
+            background: linear-gradient(135deg, var(--accent-orange) 50%, var(--accent-green) 50%);
+            --cap-edge: #6b5a1c;
+            color: #111;
             font-weight: 700;
         }
 
+        .key.conflict { box-shadow: 0 0 0 2px var(--accent-red), 0 0 10px var(--accent-red); }
+
         .key.hover-remove {
-            background-color: var(--accent-red) !important;
+            background: var(--accent-red) !important;
+            --cap-edge: #8e2a1f;
             color: #ffffff !important;
         }
 
@@ -354,21 +383,40 @@
             display: none;
             position: absolute;
             top: 2px;
-            right: 5px;
-            font-size: 11px;
+            right: 4px;
+            font-size: 12px;
             font-weight: bold;
-            color: #000;
+            color: inherit;
+            opacity: 0.75;
             cursor: pointer;
             line-height: 1;
             z-index: 5;
         }
+        .key-remove-btn:hover { opacity: 1; }
 
         .key.modified-fn .key-remove-btn,
         .key.modified-main .key-remove-btn,
         .key.modified-both .key-remove-btn { display: block; }
-        
+
         .key-label { display: block; white-space: pre-line; line-height: 1.1; }
-        .key-id { font-size: 8px; opacity: 0.6; }
+        .key-id { font-size: 8px; opacity: 0.55; letter-spacing: 0.3px; }
+
+        .btn-qmk.btn-secondary { background-color: #2f80c4; }
+        .btn-qmk.btn-secondary:hover { background-color: #276ca6; }
+        .btn-qmk.btn-cancel { background-color: var(--accent-red); }
+        .btn-qmk.btn-cancel:hover { background-color: #c0392b; }
+
+        .field-error { color: var(--accent-red); font-size: 0.75rem; font-weight: 600; min-height: 1em; }
+
+        .warn-box {
+            background: rgba(231, 76, 60, 0.12);
+            border: 1px solid var(--accent-red);
+            color: var(--text-main);
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
 
         /* Key Widths */
         .key[data-w="1.25"] { width: 64.25px; }
@@ -381,10 +429,9 @@
     </style>
 </head>
 <body>
-
     <div class="top-bar">
         <div class="top-bar-title">
-            BYK916/SH68F90A MCU based keyboard Remapper <span style="font-size: 0.7rem; color: var(--text-muted);">v1.2</span>
+            BYK916/SH68F90A MCU based keyboard Remapper <span style="font-size: 0.7rem; color: var(--text-muted);">v1.3</span>
         </div>
         <button id="toggleTheme" class="theme-toggle-btn" title="Toggle Theme">
             <svg viewBox="0 0 24 24">
@@ -394,7 +441,6 @@
     </div>
 
     <div class="app-container">
-        
         <div class="quote-banner">
             Upload your keyboard configuration file to remap both the Main Layer and FN Layer actions.
         </div>
@@ -420,10 +466,13 @@
                 <div class="action-bar">
                     <button id="undoBtn" class="btn-qmk btn-undo-redo" disabled>↶ UNDO</button>
                     <button id="redoBtn" class="btn-qmk btn-undo-redo" disabled>↷ REDO</button>
-                    <label class="btn-qmk" style="cursor: pointer;">
+                    <label class="btn-qmk" style="cursor: pointer;" title="Load cfg.ini first, then optionally a mods .txt">
                         LOAD FILE
                         <input type="file" id="fileInput" accept=".ini,.txt" style="display: none;">
                     </label>
+                    <button id="saveModsBtn" class="btn-qmk btn-secondary" disabled title="Save your changes as a mods .txt you can load again later">
+                        SAVE MODS (.TXT)
+                    </button>
                     <button id="downloadBtn" class="btn-qmk" disabled>
                         COMPILE & DOWNLOAD
                     </button>
@@ -439,6 +488,8 @@
             <div class="keyboard-frame">
                 <div class="keyboard" id="keyboard"></div>
             </div>
+
+            <div class="warn-box" id="warnBox" hidden></div>
         </div>
 
         <!-- Right Column: Console & Dedicated Remap Box -->
@@ -447,7 +498,7 @@
 
             <div class="remap-panel">
                 <div class="remap-header" id="selectedKeyHeader">Select a Key to Remap</div>
-                
+
                 <div class="remap-field">
                     <label>Target Layer:</label>
                     <select id="targetLayerSelect" disabled>
@@ -457,152 +508,97 @@
                 </div>
 
                 <div class="remap-field">
-                    <label>Preset Action Category:</label>
-                    <select id="presetSelect" disabled>
-                        <option value="">-- Choose Key Preset --</option>
-
-                        <optgroup label="Alphanumeric & Numbers (A-Z, 0-9)">
-                            <option value="0x02,0x04,0x00">A</option>
-                            <option value="0x02,0x05,0x00">B</option>
-                            <option value="0x02,0x06,0x00">C</option>
-                            <option value="0x02,0x07,0x00">D</option>
-                            <option value="0x02,0x08,0x00">E</option>
-                            <option value="0x02,0x09,0x00">F</option>
-                            <option value="0x02,0x0A,0x00">G</option>
-                            <option value="0x02,0x0B,0x00">H</option>
-                            <option value="0x02,0x0C,0x00">I</option>
-                            <option value="0x02,0x0D,0x00">J</option>
-                            <option value="0x02,0x0E,0x00">K</option>
-                            <option value="0x02,0x0F,0x00">L</option>
-                            <option value="0x02,0x10,0x00">M</option>
-                            <option value="0x02,0x11,0x00">N</option>
-                            <option value="0x02,0x12,0x00">O</option>
-                            <option value="0x02,0x13,0x00">P</option>
-                            <option value="0x02,0x14,0x00">Q</option>
-                            <option value="0x02,0x15,0x00">R</option>
-                            <option value="0x02,0x16,0x00">S</option>
-                            <option value="0x02,0x17,0x00">T</option>
-                            <option value="0x02,0x18,0x00">U</option>
-                            <option value="0x02,0x19,0x00">V</option>
-                            <option value="0x02,0x1A,0x00">W</option>
-                            <option value="0x02,0x1B,0x00">X</option>
-                            <option value="0x02,0x1C,0x00">Y</option>
-                            <option value="0x02,0x1D,0x00">Z</option>
-                            <option value="0x02,0x1E,0x00">1 !</option>
-                            <option value="0x02,0x1F,0x00">2 @</option>
-                            <option value="0x02,0x20,0x00">3 #</option>
-                            <option value="0x02,0x21,0x00">4 $</option>
-                            <option value="0x02,0x22,0x00">5 %</option>
-                            <option value="0x02,0x23,0x00">6 ^</option>
-                            <option value="0x02,0x24,0x00">7 &</option>
-                            <option value="0x02,0x25,0x00">8 *</option>
-                            <option value="0x02,0x26,0x00">9 (</option>
-                            <option value="0x02,0x27,0x00">0 )</option>
-                        </optgroup>
-                        
-                        <optgroup label="1. Media & Audio Keys">
-                            <option value="0x04,0x26,0x00">Volume Up (Increases audio)</option>
-                            <option value="0x04,0x27,0x00">Volume Down (Decreases audio)</option>
-                            <option value="0x04,0x28,0x00">Mute (Turns audio off)</option>
-                            <option value="0x04,0xCD,0x00">Play / Pause (Toggles playback)</option>
-                            <option value="0x04,0xB5,0x00">Next Track (Skips track)</option>
-                            <option value="0x04,0xB6,0x00">Previous Track (Rewinds track)</option>
-                            <option value="0x04,0xB7,0x00">Stop (Halts media playback)</option>
-                        </optgroup>
-
-                        <optgroup label="2. Navigation & Arrow Keys">
-                            <option value="0x02,0x52,0x00">Up Arrow</option>
-                            <option value="0x02,0x51,0x00">Down Arrow</option>
-                            <option value="0x02,0x50,0x00">Left Arrow</option>
-                            <option value="0x02,0x4F,0x00">Right Arrow</option>
-                            <option value="0x02,0x4B,0x00">Page Up</option>
-                            <option value="0x02,0x4E,0x00">Page Down</option>
-                            <option value="0x02,0x4A,0x00">Home</option>
-                            <option value="0x02,0x4D,0x00">End</option>
-                        </optgroup>
-
-                        <optgroup label="3. System & Command Keys">
-                            <option value="0x02,0x46,0x00">Print Screen (PrtScn)</option>
-                            <option value="0x02,0x47,0x00">Scroll Lock (ScrLk)</option>
-                            <option value="0x02,0x48,0x00">Pause / Break</option>
-                            <option value="0x02,0x29,0x00">Escape (Esc)</option>
-                            <option value="0x02,0x49,0x00">Insert (Ins)</option>
-                            <option value="0x02,0x4C,0x00">Delete (Del)</option>
-                        </optgroup>
-
-                        <optgroup label="4. Modifier Keys">
-                            <option value="0x01,0x02,0x00">Left Shift</option>
-                            <option value="0x01,0x01,0x00">Left Control (Ctrl)</option>
-                            <option value="0x01,0x04,0x00">Left Alternate (Alt)</option>
-                            <option value="0x01,0x08,0x00">Windows / Cmd Key</option>
-                            <option value="0x02,0x65,0x00">Context Menu Key</option>
-                        </optgroup>
-
-                        <optgroup label="5. Standard Typing Keys">
-                            <option value="0x02,0x2A,0x00">Backspace</option>
-                            <option value="0x02,0x28,0x00">Enter / Return</option>
-                            <option value="0x02,0x2C,0x00">Spacebar</option>
-                            <option value="0x02,0x2B,0x00">Tab</option>
-                            <option value="0x02,0x39,0x00">Caps Lock</option>
-                        </optgroup>
-
-                        <optgroup label="6. Function Keys">
-                            <option value="0x02,0x3A,0x00">F1</option>
-                            <option value="0x02,0x3B,0x00">F2</option>
-                            <option value="0x02,0x3C,0x00">F3</option>
-                            <option value="0x02,0x3D,0x00">F4</option>
-                            <option value="0x02,0x3E,0x00">F5</option>
-                            <option value="0x02,0x3F,0x00">F6</option>
-                            <option value="0x02,0x40,0x00">F7</option>
-                            <option value="0x02,0x41,0x00">F8</option>
-                            <option value="0x02,0x42,0x00">F9</option>
-                            <option value="0x02,0x43,0x00">F10</option>
-                            <option value="0x02,0x44,0x00">F11</option>
-                            <option value="0x02,0x45,0x00">F12</option>
-                        </optgroup>
-                    </select>
+                    <label>Preset Action:</label>
+                    <select id="presetSelect" disabled></select>
                 </div>
 
                 <div class="remap-field">
                     <label>Custom Hex Code:</label>
-                    <input type="text" id="hexInput" placeholder="0x02,0x52,0x00" disabled>
+                    <input type="text" id="hexInput" placeholder="0x02,0x26,0x00" disabled>
+                    <div class="field-error" id="hexError"></div>
                 </div>
 
                 <div class="action-bar" style="margin-top: 10px;">
-                    <button id="clearKeyBtn" class="btn-qmk btn-cancel" style="background:#e74c3c;" disabled>Clear Mod</button>
+                    <button id="clearKeyBtn" class="btn-qmk btn-cancel" disabled>Clear Mod</button>
                     <button id="saveKeyBtn" class="btn-qmk" disabled>Apply Key</button>
                 </div>
             </div>
         </div>
-
     </div>
 
     <script>
-        // Mapping Lookup Table for Labels
-        const hexMapNames = {
-            "0x04,0x26,0x00": "VOL+", "0x04,0x27,0x00": "VOL-", "0x04,0x28,0x00": "MUTE",
-            "0x04,0xCD,0x00": "PLAY", "0x04,0xB5,0x00": "NEXT", "0x04,0xB6,0x00": "PREV", "0x04,0xB7,0x00": "STOP",
-            "0x02,0x52,0x00": "UP", "0x02,0x51,0x00": "DOWN", "0x02,0x50,0x00": "LEFT", "0x02,0x4F,0x00": "RIGHT",
-            "0x02,0x4B,0x00": "PGUP", "0x02,0x4E,0x00": "PGDN", "0x02,0x4A,0x00": "HOME", "0x02,0x4D,0x00": "END",
-            "0x02,0x46,0x00": "PRTSC", "0x02,0x47,0x00": "SCRLK", "0x02,0x48,0x00": "PAUSE", "0x02,0x29,0x00": "ESC",
-            "0x02,0x49,0x00": "INS", "0x02,0x4C,0x00": "DEL", "0x01,0x02,0x00": "LSHIFT", "0x01,0x01,0x00": "LCTRL",
-            "0x01,0x04,0x00": "LALT", "0x01,0x08,0x00": "WIN", "0x02,0x65,0x00": "APP", "0x02,0x2A,0x00": "BKSP",
-            "0x02,0x28,0x00": "ENTER", "0x02,0x2C,0x00": "SPACE", "0x02,0x2B,0x00": "TAB", "0x02,0x39,0x00": "CAPS",
-            "0x02,0x3A,0x00": "F1", "0x02,0x3B,0x00": "F2", "0x02,0x3C,0x00": "F3", "0x02,0x3D,0x00": "F4",
-            "0x02,0x3E,0x00": "F5", "0x02,0x3F,0x00": "F6", "0x02,0x40,0x00": "F7", "0x02,0x41,0x00": "F8",
-            "0x02,0x42,0x00": "F9", "0x02,0x43,0x00": "F10", "0x02,0x44,0x00": "F11", "0x02,0x45,0x00": "F12",
-            "0x02,0x04,0x00": "A", "0x02,0x05,0x00": "B", "0x02,0x06,0x00": "C", "0x02,0x07,0x00": "D",
-            "0x02,0x08,0x00": "E", "0x02,0x09,0x00": "F", "0x02,0x0A,0x00": "G", "0x02,0x0B,0x00": "H",
-            "0x02,0x0C,0x00": "I", "0x02,0x0D,0x00": "J", "0x02,0x0E,0x00": "K", "0x02,0x0F,0x00": "L",
-            "0x02,0x10,0x00": "M", "0x02,0x11,0x00": "N", "0x02,0x12,0x00": "O", "0x02,0x13,0x00": "P",
-            "0x02,0x14,0x00": "Q", "0x02,0x15,0x00": "R", "0x02,0x16,0x00": "S", "0x02,0x17,0x00": "T",
-            "0x02,0x18,0x00": "U", "0x02,0x19,0x00": "V", "0x02,0x1A,0x00": "W", "0x02,0x1B,0x00": "X",
-            "0x02,0x1C,0x00": "Y", "0x02,0x1D,0x00": "Z", "0x02,0x1E,0x00": "1", "0x02,0x1F,0x00": "2",
-            "0x02,0x20,0x00": "3", "0x02,0x21,0x00": "4", "0x02,0x22,0x00": "5", "0x02,0x23,0x00": "6",
-            "0x02,0x24,0x00": "7", "0x02,0x25,0x00": "8", "0x02,0x26,0x00": "9", "0x02,0x27,0x00": "0"
-        };
+        // cfg.ini uses Windows virtual-key codes (e.g. A = 0x41, F1 = 0x70), not USB HID codes.
+        // [label shown in dropdown, short label shown on keycap, hex code]
+        const PRESETS = [
+            ["Letters", "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((c, i) => [c, c, hx(0x41 + i)])],
+            ["Numbers", "0123456789".split("").map((c, i) => [c, c, hx(0x30 + i)])],
+            ["Function Keys", Array.from({ length: 12 }, (_, i) => [`F${i + 1}`, `F${i + 1}`, hx(0x70 + i)])],
+            ["Navigation", [
+                ["Up Arrow", "↑", hx(0x26)], ["Down Arrow", "↓", hx(0x28)],
+                ["Left Arrow", "←", hx(0x25)], ["Right Arrow", "→", hx(0x27)],
+                ["Page Up", "PGUP", hx(0x21)], ["Page Down", "PGDN", hx(0x22)],
+                ["Home", "HOME", hx(0x24)], ["End", "END", hx(0x23)],
+                ["Insert", "INS", hx(0x2D)], ["Delete", "DEL", hx(0x2E)]
+            ]],
+            ["Typing", [
+                ["Escape", "ESC", hx(0x1B)], ["Tab", "TAB", hx(0x09)], ["Caps Lock", "CAPS", hx(0x14)],
+                ["Enter", "ENTER", hx(0x0D)], ["Backspace", "BKSP", hx(0x08)], ["Space", "SPACE", hx(0x20)]
+            ]],
+            ["Symbols", [
+                ["` ~", "`", hx(0xC0)], ["- _", "-", hx(0xBD)], ["= +", "=", hx(0xBB)],
+                ["[ {", "[", hx(0xDB)], ["] }", "]", hx(0xDD)], ["\\ |", "\\", hx(0xDC)],
+                ["; :", ";", hx(0xBA)], ["' \"", "'", hx(0xDE)], [", <", ",", hx(0xBC)],
+                [". >", ".", hx(0xBE)], ["/ ?", "/", hx(0xBF)]
+            ]],
+            ["Modifiers", [
+                ["Fn", "FN", hx(0xFA)],
+                ["Left Shift", "LSHFT", hx(0xA0)], ["Right Shift", "RSHFT", hx(0xA1)],
+                ["Left Ctrl", "LCTRL", hx(0xA2)], ["Right Ctrl", "RCTRL", hx(0xA3)],
+                ["Left Alt", "LALT", hx(0xA4)], ["Right Alt", "RALT", hx(0xA5)],
+                ["Windows", "WIN", hx(0x5B)], ["Menu / App", "APP", hx(0x5D)]
+            ]],
+            ["System", [
+                ["Print Screen", "PRTSC", hx(0x2C)], ["Scroll Lock", "SCRLK", hx(0x91)],
+                ["Pause / Break", "PAUSE", hx(0x13)], ["Num Lock", "NUMLK", hx(0x90)]
+            ]],
+            ["Numpad", [
+                ...Array.from({ length: 10 }, (_, i) => [`Numpad ${i}`, `N${i}`, hx(0x60 + i)]),
+                ["Numpad *", "N*", hx(0x6A)], ["Numpad +", "N+", hx(0x6B)], ["Numpad -", "N-", hx(0x6D)],
+                ["Numpad .", "N.", hx(0x6E)], ["Numpad /", "N/", hx(0x6F)], ["Numpad Enter", "NENT", hx(0xFD)]
+            ]],
+            ["Media", [
+                ["Play / Pause", "PLAY", "0x04,0x22,0x00"], ["Stop", "STOP", "0x04,0x23,0x00"],
+                ["Previous Track", "PREV", "0x04,0x24,0x00"], ["Next Track", "NEXT", "0x04,0x25,0x00"],
+                ["Volume Up", "VOL+", "0x04,0x26,0x00"], ["Volume Down", "VOL-", "0x04,0x27,0x00"],
+                ["Mute", "MUTE", "0x04,0x28,0x00"], ["Media Player", "MEDIA", "0x04,0x21,0x00"]
+            ]],
+            ["Keyboard (K617)", [
+                ["Backlight Brightness", "BRGHT", "0x09,0x00,0x0c000300"],
+                ["Backlight Mode", "MODE", "0x09,0x00,0x0d000300"],
+                ["Backlight Color", "COLOR", "0x09,0x00,0x0e000007"],
+                ["White Backlight", "WHITE", "0x09,0x00,0x0e000006"],
+                ["Windows Key Lock", "WLOCK", "0x09,0x00,0x0e000001"],
+                ["Reset Keyboard", "RESET", "0x09,0x00,0x0b000300"]
+            ]]
+        ];
+        function hx(code) { return `0x02,0x${code.toString(16).toUpperCase().padStart(2, "0")},0x00`; }
 
-        // Redragon Layout Definitions
+        const FN_HEX = hx(0xFA);
+        const HEX_RE = /^0x[0-9a-f]{1,2},0x[0-9a-f]{1,2},0x[0-9a-f]{1,8}$/i;
+
+        // Compare codes by value, so 0x02,0x8,0x00 and 0x02,0x08,0x00 are the same key.
+        function normHex(hex) {
+            return String(hex).split(",").map(p => "0x" + parseInt(p, 16).toString(16).toUpperCase()).join(",");
+        }
+
+        const hexMapNames = {};
+        PRESETS.forEach(([, items]) => items.forEach(([, short, hex]) => { hexMapNames[normHex(hex)] = short; }));
+
+        function getLabelForHex(hex) {
+            return hexMapNames[normHex(hex)] || "MAP";
+        }
+
+        // Redragon Layout Definitions: [label, key id, width]
         const layouts = {
             "us_ansi": {
                 name: "US English (ANSI)",
@@ -616,74 +612,88 @@
             }
         };
 
+        // Factory main-layer codes of the K617, in K1..K61 order. Used to show what changed and to restore a key.
+        const STOCK_MAIN = {};
+        [0x1B,0x31,0x32,0x33,0x34,0x35,0x36,0x37,0x38,0x39,0x30,0xBD,0xBB,0x08,
+         0x09,0x51,0x57,0x45,0x52,0x54,0x59,0x55,0x49,0x4F,0x50,0xDB,0xDD,0xDC,
+         0x14,0x41,0x53,0x44,0x46,0x47,0x48,0x4A,0x4B,0x4C,0xBA,0xDE,0x0D,
+         0xA0,0x5A,0x58,0x43,0x56,0x42,0x4E,0x4D,0xBC,0xBE,0xBF,0xA1,
+         0xA2,0x5B,0xA4,0x20,0xA5,0xFA,0x5D,0xA3].forEach((c, i) => { STOCK_MAIN[`K${i + 1}`] = hx(c); });
+
+        const MAIN_SECTIONS = ["KEY", "MAIN", "KEYMAP"];
+        const TRIPLE_RE = /0x[0-9a-f]+\s*,\s*0x[0-9a-f]+\s*,\s*0x[0-9a-f]+/i;
+
         let defaultLabels = {};
         let fnMappings = {};
         let mainMappings = {};
-        let rawFileContent = "";
+        let rawFileContent = "";   // cfg.ini as a binary string: one char per byte, so nothing is re-encoded
         let selectedKeyId = null;
+
+        const $ = id => document.getElementById(id);
+
+        // Fill the preset dropdown from PRESETS
+        (function buildPresetSelect() {
+            const sel = $("presetSelect");
+            sel.innerHTML = '<option value="">-- Choose an action --</option>';
+            PRESETS.forEach(([group, items]) => {
+                const og = document.createElement("optgroup");
+                og.label = group;
+                items.forEach(([label, , hex]) => {
+                    const o = document.createElement("option");
+                    o.value = hex;
+                    o.textContent = label;
+                    og.appendChild(o);
+                });
+                sel.appendChild(og);
+            });
+        })();
 
         // Undo / Redo Stack State
         let historyStack = [];
         let historyIndex = -1;
 
         function saveHistoryState() {
-            // Cut off forward redo history on new edit
             historyStack = historyStack.slice(0, historyIndex + 1);
             historyStack.push({
-                fnMappings: JSON.parse(JSON.stringify(fnMappings)),
-                mainMappings: JSON.parse(JSON.stringify(mainMappings))
+                fnMappings: { ...fnMappings },
+                mainMappings: { ...mainMappings }
             });
             historyIndex++;
             updateUndoRedoButtons();
         }
 
         function updateUndoRedoButtons() {
-            document.getElementById("undoBtn").disabled = (historyIndex <= 0);
-            document.getElementById("redoBtn").disabled = (historyIndex >= historyStack.length - 1);
+            $("undoBtn").disabled = (historyIndex <= 0);
+            $("redoBtn").disabled = (historyIndex >= historyStack.length - 1);
         }
 
-        document.getElementById("undoBtn").onclick = () => {
-            if (historyIndex > 0) {
-                historyIndex--;
-                const state = historyStack[historyIndex];
-                fnMappings = JSON.parse(JSON.stringify(state.fnMappings));
-                mainMappings = JSON.parse(JSON.stringify(state.mainMappings));
-                updateKeyboardDisplayWithMappings();
-                updateUndoRedoButtons();
-                logToConsole("Action Undone.");
-                if (selectedKeyId) loadKeyToRemapPanel(selectedKeyId);
-            }
-        };
+        function restoreHistory(step, msg) {
+            historyIndex += step;
+            const state = historyStack[historyIndex];
+            fnMappings = { ...state.fnMappings };
+            mainMappings = { ...state.mainMappings };
+            refresh();
+            updateUndoRedoButtons();
+            logToConsole(msg);
+            if (selectedKeyId) loadKeyToRemapPanel(selectedKeyId);
+        }
 
-        document.getElementById("redoBtn").onclick = () => {
-            if (historyIndex < historyStack.length - 1) {
-                historyIndex++;
-                const state = historyStack[historyIndex];
-                fnMappings = JSON.parse(JSON.stringify(state.fnMappings));
-                mainMappings = JSON.parse(JSON.stringify(state.mainMappings));
-                updateKeyboardDisplayWithMappings();
-                updateUndoRedoButtons();
-                logToConsole("Action Redone.");
-                if (selectedKeyId) loadKeyToRemapPanel(selectedKeyId);
-            }
-        };
+        $("undoBtn").onclick = () => { if (historyIndex > 0) restoreHistory(-1, "Action undone."); };
+        $("redoBtn").onclick = () => { if (historyIndex < historyStack.length - 1) restoreHistory(1, "Action redone."); };
 
         // Load Redragon Layout Options
-        const layoutSelect = document.getElementById("layoutSelect");
+        const layoutSelect = $("layoutSelect");
         Object.entries(layouts).forEach(([key, layout]) => {
             const opt = document.createElement("option");
             opt.value = key;
             opt.textContent = layout.name;
             layoutSelect.appendChild(opt);
         });
-
-        layoutSelect.addEventListener("change", () => {
-            renderKeyboardLayout(layoutSelect.value);
-        });
+        layoutSelect.addEventListener("change", () => renderKeyboardLayout(layoutSelect.value));
 
         // Render Keyboard
         function renderKeyboardLayout(layoutKey) {
-            const kbContainer = document.getElementById("keyboard");
+            const kbContainer = $("keyboard");
             kbContainer.innerHTML = "";
             defaultLabels = {};
             const activeLayout = layouts[layoutKey] || layouts["us_ansi"];
@@ -691,34 +701,36 @@
             activeLayout.grid.forEach(row => {
                 const rowDiv = document.createElement("div");
                 rowDiv.className = "row";
+
                 row.forEach(([label, id, widthMulti]) => {
                     defaultLabels[id] = label;
                     const keyDiv = document.createElement("div");
                     keyDiv.className = "key";
                     keyDiv.id = `key-${id}`;
-                    
                     if (widthMulti !== "1") keyDiv.setAttribute("data-w", widthMulti);
 
-                    keyDiv.innerHTML = `
-                        <span class="key-remove-btn" 
-                              onmouseenter="highlightRemove('${id}', true)" 
-                              onmouseleave="highlightRemove('${id}', false)"
-                              onclick="clearKeyMod(event, '${id}')">×</span>
-                        <span class="key-label">${label}</span>
-                        <span class="key-id">${id}</span>
-                    `;
+                    const removeBtn = document.createElement("span");
+                    removeBtn.className = "key-remove-btn";
+                    removeBtn.title = "Clear all changes on this key";
+                    removeBtn.textContent = "×";
+                    removeBtn.onmouseenter = () => keyDiv.classList.add("hover-remove");
+                    removeBtn.onmouseleave = () => keyDiv.classList.remove("hover-remove");
+                    removeBtn.onclick = (e) => { e.stopPropagation(); clearKeyMod(id); };
 
-                    keyDiv.onclick = (e) => {
-                        if (!e.target.classList.contains('key-remove-btn')) {
-                            selectKeyForRemap(id, label);
-                        }
-                    };
+                    const labelSpan = document.createElement("span");
+                    labelSpan.className = "key-label";
+                    labelSpan.textContent = label;
+                    const idSpan = document.createElement("span");
+                    idSpan.className = "key-id";
+                    idSpan.textContent = id;
+
+                    keyDiv.append(removeBtn, labelSpan, idSpan);
+                    keyDiv.onclick = () => selectKeyForRemap(id, label);
                     rowDiv.appendChild(keyDiv);
                 });
                 kbContainer.appendChild(rowDiv);
             });
-
-            updateKeyboardDisplayWithMappings();
+            refresh();
         }
 
         // Key Selection & Panel Loading
@@ -727,336 +739,333 @@
                 alert("Please load a cfg.ini file first!");
                 return;
             }
-
             document.querySelectorAll(".key.selected").forEach(k => k.classList.remove("selected"));
-            
             selectedKeyId = id;
-            const keyElem = document.getElementById(`key-${id}`);
-            if (keyElem) keyElem.classList.add("selected");
+            $(`key-${id}`)?.classList.add("selected");
+            $("selectedKeyHeader").innerText = `Remap Key: ${id} (${label})`;
 
-            document.getElementById("selectedKeyHeader").innerText = `Remap Key: ${id} (${label.replace('\n', ' ')})`;
-            
-            document.getElementById("targetLayerSelect").disabled = false;
-            document.getElementById("presetSelect").disabled = false;
-            document.getElementById("hexInput").disabled = false;
-            document.getElementById("saveKeyBtn").disabled = false;
-            document.getElementById("clearKeyBtn").disabled = false;
-
+            ["targetLayerSelect", "presetSelect", "hexInput", "saveKeyBtn", "clearKeyBtn"].forEach(el => $(el).disabled = false);
             loadKeyToRemapPanel(id);
         }
 
         function loadKeyToRemapPanel(id) {
-            const currentLayer = document.getElementById("targetLayerSelect").value;
-            const mapObj = (currentLayer === "main") ? mainMappings : fnMappings;
-            const existingHex = mapObj[id] || "0x02,0x00,0x00";
-
-            document.getElementById("hexInput").value = existingHex;
-            document.getElementById("presetSelect").value = existingHex;
+            const isMain = $("targetLayerSelect").value === "main";
+            const hex = isMain ? mainMappings[id] : fnMappings[id];
+            $("hexInput").value = hex || "";
+            $("hexError").textContent = "";
+            // pick the matching preset, if any
+            const sel = $("presetSelect");
+            sel.value = "";
+            if (hex) {
+                const match = [...sel.options].find(o => o.value && normHex(o.value) === normHex(hex));
+                if (match) sel.value = match.value;
+            }
         }
 
-        document.getElementById("targetLayerSelect").addEventListener("change", () => {
+        $("targetLayerSelect").addEventListener("change", () => {
             if (selectedKeyId) loadKeyToRemapPanel(selectedKeyId);
         });
 
-        document.getElementById("presetSelect").addEventListener("change", (e) => {
+        $("presetSelect").addEventListener("change", (e) => {
             if (e.target.value) {
-                document.getElementById("hexInput").value = e.target.value;
+                $("hexInput").value = e.target.value;
+                $("hexError").textContent = "";
             }
         });
 
-        document.getElementById("saveKeyBtn").onclick = () => {
+        $("saveKeyBtn").onclick = () => {
             if (!selectedKeyId) return;
-            const newHex = document.getElementById("hexInput").value.trim();
-            const currentLayer = document.getElementById("targetLayerSelect").value;
-
-            if (newHex) {
-                if (currentLayer === "main") {
-                    mainMappings[selectedKeyId] = newHex;
-                } else {
-                    fnMappings[selectedKeyId] = newHex;
-                }
-                saveHistoryState();
-                updateKeyboardDisplayWithMappings();
-                logToConsole(`Updated ${selectedKeyId} [${currentLayer.toUpperCase()} Layer]: ${newHex}`);
+            const newHex = $("hexInput").value.replace(/\s+/g, "");
+            if (!HEX_RE.test(newHex)) {
+                $("hexError").textContent = "Use the format 0x02,0x26,0x00";
+                return;
             }
+            const isMain = $("targetLayerSelect").value === "main";
+            if (isMain && !(selectedKeyId in mainMappings)) {
+                $("hexError").textContent = `${selectedKeyId} has no line in the [KEY] section of this cfg.ini`;
+                return;
+            }
+            $("hexError").textContent = "";
+            (isMain ? mainMappings : fnMappings)[selectedKeyId] = newHex;
+            saveHistoryState();
+            refresh();
+            logToConsole(`Updated ${selectedKeyId} [${isMain ? "MAIN" : "FN"}]: ${newHex} (${getLabelForHex(newHex)})`);
         };
 
-        document.getElementById("clearKeyBtn").onclick = () => {
+        $("clearKeyBtn").onclick = () => {
             if (!selectedKeyId) return;
-            const currentLayer = document.getElementById("targetLayerSelect").value;
-            
-            if (currentLayer === "main") {
-                delete mainMappings[selectedKeyId];
+            const isMain = $("targetLayerSelect").value === "main";
+            if (isMain) {
+                if (selectedKeyId in mainMappings && STOCK_MAIN[selectedKeyId]) mainMappings[selectedKeyId] = STOCK_MAIN[selectedKeyId];
             } else {
                 delete fnMappings[selectedKeyId];
             }
             saveHistoryState();
-            updateKeyboardDisplayWithMappings();
-            logToConsole(`Cleared ${currentLayer.toUpperCase()} Layer mapping for ${selectedKeyId}`);
-            document.getElementById("hexInput").value = "0x02,0x00,0x00";
-            document.getElementById("presetSelect").value = "";
+            refresh();
+            logToConsole(isMain ? `Restored stock main-layer code on ${selectedKeyId}` : `Cleared Fn-layer mapping on ${selectedKeyId}`);
+            loadKeyToRemapPanel(selectedKeyId);
         };
 
-        function highlightRemove(keyId, isHovered) {
-            const keyElem = document.getElementById(`key-${keyId}`);
-            if (keyElem) {
-                if (isHovered) keyElem.classList.add("hover-remove");
-                else keyElem.classList.remove("hover-remove");
-            }
-        }
-
-        function clearKeyMod(event, keyId) {
-            event.stopPropagation();
+        function clearKeyMod(keyId) {
             delete fnMappings[keyId];
-            delete mainMappings[keyId];
+            if (keyId in mainMappings && STOCK_MAIN[keyId]) mainMappings[keyId] = STOCK_MAIN[keyId];
             saveHistoryState();
-            highlightRemove(keyId, false);
-            updateKeyboardDisplayWithMappings();
-            logToConsole(`Cleared all modifications on ${keyId}`);
+            refresh();
+            logToConsole(`Cleared all changes on ${keyId}`);
+            if (selectedKeyId === keyId) loadKeyToRemapPanel(keyId);
         }
 
-        // Theme Toggle
-        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-        function setTheme(theme) { document.documentElement.setAttribute("data-theme", theme); }
-        setTheme(systemPrefersDark.matches ? "dark" : "light");
+        // Theme Toggle (remembered between visits)
+        function setTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            try { localStorage.setItem("theme", theme); } catch (e) {}
+        }
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
+        document.documentElement.setAttribute("data-theme",
+            savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
 
-        document.getElementById("toggleTheme").onclick = () => {
-            const currentTheme = document.documentElement.getAttribute("data-theme");
-            setTheme(currentTheme === "light" ? "dark" : "light");
+        $("toggleTheme").onclick = () => {
+            setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
         };
 
         // File Operations
-        document.getElementById("fileInput").addEventListener("change", (e) => {
+        $("fileInput").addEventListener("change", (e) => {
             const file = e.target.files[0];
+            e.target.value = "";   // allow loading the same file again
             if (!file) return;
 
             const reader = new FileReader();
             reader.onload = (event) => {
-                const text = event.target.result;
-                if (file.name.endsWith('.txt')) {
-                    parseTxtMods(text);
-                    logToConsole(`Loaded preset: ${file.name}`);
-                } else {
-                    rawFileContent = text;
-                    const metadata = parseINIMappings(rawFileContent);
-                    document.getElementById("downloadBtn").disabled = false;
-                    
-                    // Reset History Stack
-                    historyStack = [];
-                    historyIndex = -1;
-                    saveHistoryState();
-
-                    updateKeyboardDisplayWithMappings();
-                    
-                    const consoleBox = document.getElementById("consoleBox");
-                    consoleBox.innerHTML = `<div>Loaded: ${file.name}</div>`;
-                    if (metadata.length > 0) {
-                        metadata.forEach(info => {
-                            const div = document.createElement("div");
-                            div.textContent = info;
-                            consoleBox.appendChild(div);
-                        });
-                    }
+                const bytes = new Uint8Array(event.target.result);
+                let text = "";
+                for (let i = 0; i < bytes.length; i += 8192) {
+                    text += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
                 }
+
+                if (file.name.toLowerCase().endsWith(".txt")) {
+                    if (!rawFileContent) {
+                        alert("Load your cfg.ini first, then the mods .txt file.");
+                        return;
+                    }
+                    parseTxtMods(text, file.name);
+                    return;
+                }
+
+                rawFileContent = text;
+                const metadata = parseINIMappings(rawFileContent);
+                $("downloadBtn").disabled = false;
+                $("saveModsBtn").disabled = false;
+
+                historyStack = [];
+                historyIndex = -1;
+                saveHistoryState();
+                refresh();
+
+                const consoleBox = $("consoleBox");
+                consoleBox.textContent = "";
+                logToConsole(`Loaded: ${file.name}`);
+                metadata.forEach(info => logToConsole(info));
+                logToConsole(`Found ${Object.keys(mainMappings).length} main-layer keys and ${Object.keys(fnMappings).length} Fn-layer mappings.`);
+                if (Object.keys(mainMappings).length === 0) {
+                    logToConsole("Warning: no [KEY] section found. Main-layer remapping is unavailable for this file.");
+                }
+                if (selectedKeyId) loadKeyToRemapPanel(selectedKeyId);
             };
-            reader.readAsText(file);
+            reader.readAsArrayBuffer(file);
         });
+
+        function sectionName(line) {
+            const m = line.match(/^\[(.+)\]$/);
+            return m ? m[1].trim().toUpperCase() : null;
+        }
 
         function parseINIMappings(text) {
             fnMappings = {};
             mainMappings = {};
-            let metadata = [];
-            const lines = text.split(/\r?\n/);
+            const metadata = [];
             let currentSection = "";
 
-            lines.forEach(line => {
-                line = line.trim();
-                if (line.startsWith("[") && line.endsWith("]")) {
-                    currentSection = line.substring(1, line.length - 1).toUpperCase();
-                    return;
-                }
+            text.split(/\r?\n/).forEach(rawLine => {
+                const line = rawLine.trim();
+                const sec = sectionName(line);
+                if (sec) { currentSection = sec; return; }
+                if (!line.includes("=") || line.startsWith(";") || line.startsWith("//")) return;
 
-                if (line.includes("=") && !line.startsWith(";")) {
-                    const [k, v] = line.split("=");
-                    const keyId = k.trim();
-                    const val = v.trim();
+                const eq = line.indexOf("=");
+                const keyId = line.slice(0, eq).trim();
+                const val = line.slice(eq + 1).trim();
 
-                    if (!currentSection) {
-                        const keyUpper = keyId.toUpperCase();
-                        if (["VID", "PID", "MODEL", "NAME", "VERSION", "DEVICE"].some(m => keyUpper.includes(m))) {
-                            metadata.push(`${keyId}: ${val}`);
-                        }
-                    } else if (currentSection === "FN") {
-                        if (keyId.startsWith("K")) fnMappings[keyId] = val;
-                    } else if (currentSection === "MAIN" || currentSection === "KEYMAP") {
-                        if (keyId.startsWith("K")) mainMappings[keyId] = val;
-                    }
+                if (currentSection === "OPT") {
+                    if (["TITLE", "VID", "PID"].includes(keyId.toUpperCase())) metadata.push(`${keyId}: ${val}`);
+                } else if (/^K\d+$/.test(keyId)) {
+                    const m = val.match(TRIPLE_RE);
+                    if (!m) return;
+                    const hex = m[0].replace(/\s+/g, "");
+                    if (currentSection === "FN") fnMappings[keyId] = hex;
+                    else if (MAIN_SECTIONS.includes(currentSection)) mainMappings[keyId] = hex;
                 }
             });
             return metadata;
         }
 
-        function parseTxtMods(text) {
-            const lines = text.split(/\r?\n/);
+        // Mods .txt: lines of K<n>=<hex>, under [MAIN] / [KEY] or [FN] (default FN)
+        function parseTxtMods(text, name) {
             let target = fnMappings;
-            lines.forEach(line => {
-                line = line.trim();
-                if (line === "[MAIN]") { target = mainMappings; return; }
-                if (line === "[FN]") { target = fnMappings; return; }
+            let applied = 0, skipped = 0;
+            text.split(/\r?\n/).forEach(rawLine => {
+                const line = rawLine.trim();
+                const sec = sectionName(line);
+                if (sec) { target = MAIN_SECTIONS.includes(sec) ? mainMappings : fnMappings; return; }
+                if (!line.includes("=") || line.startsWith(";")) return;
 
-                if (line.includes("=")) {
-                    const [k, hex] = line.split("=");
-                    const keyId = k.trim();
-                    if (keyId.startsWith("K")) target[keyId] = hex.trim();
+                const eq = line.indexOf("=");
+                const keyId = line.slice(0, eq).trim();
+                const hex = line.slice(eq + 1).replace(/\s+/g, "");
+                if (!/^K\d+$/.test(keyId) || !HEX_RE.test(hex) || (target === mainMappings && !(keyId in mainMappings))) {
+                    skipped++;
+                    return;
                 }
+                target[keyId] = hex;
+                applied++;
             });
             saveHistoryState();
+            refresh();
+            logToConsole(`Loaded mods: ${name} (${applied} applied${skipped ? `, ${skipped} skipped` : ""})`);
+            if (selectedKeyId) loadKeyToRemapPanel(selectedKeyId);
+        }
+
+        function isMainModified(kId) {
+            return kId in mainMappings && (!STOCK_MAIN[kId] || normHex(mainMappings[kId]) !== normHex(STOCK_MAIN[kId]));
+        }
+
+        function refresh() {
             updateKeyboardDisplayWithMappings();
+            checkFnConflicts();
         }
 
         function updateKeyboardDisplayWithMappings() {
             Object.keys(defaultLabels).forEach(kId => {
-                const keyElem = document.getElementById(`key-${kId}`);
+                const keyElem = $(`key-${kId}`);
                 if (!keyElem) return;
 
                 const fnHex = fnMappings[kId];
-                const mainHex = mainMappings[kId];
-
-                const hasFn = (fnHex && fnHex !== "0x02,0x00,0x00");
-                const hasMain = (mainHex && mainHex !== "0x02,0x00,0x00");
+                const hasFn = !!fnHex;
+                const hasMain = isMainModified(kId);
+                const mainLabel = hasMain ? getLabelForHex(mainMappings[kId]) : defaultLabels[kId];
 
                 keyElem.classList.remove("modified-fn", "modified-main", "modified-both");
+                keyElem.title = [
+                    hasMain ? `Main: ${mainMappings[kId]}` : "",
+                    hasFn ? `Fn: ${fnHex}` : ""
+                ].filter(Boolean).join("\n");
 
+                const labelEl = keyElem.querySelector(".key-label");
                 if (hasFn && hasMain) {
                     keyElem.classList.add("modified-both");
-                    keyElem.querySelector('.key-label').textContent = `${getLabelForHex(mainHex)}\n(${getLabelForHex(fnHex)})`;
+                    labelEl.textContent = `${mainLabel}\n${getLabelForHex(fnHex)}`;
                 } else if (hasMain) {
                     keyElem.classList.add("modified-main");
-                    keyElem.querySelector('.key-label').textContent = getLabelForHex(mainHex);
+                    labelEl.textContent = mainLabel;
                 } else if (hasFn) {
                     keyElem.classList.add("modified-fn");
-                    keyElem.querySelector('.key-label').textContent = getLabelForHex(fnHex);
+                    labelEl.textContent = getLabelForHex(fnHex);
                 } else {
-                    keyElem.querySelector('.key-label').textContent = defaultLabels[kId];
+                    labelEl.textContent = defaultLabels[kId];
                 }
             });
         }
 
-        function getLabelForHex(hex) {
-            return hexMapNames[hex] || "MAP";
+        // A key that is Fn on the main layer must have no Fn-layer entry, or the keyboard cannot switch layers.
+        function getFnConflicts() {
+            return Object.keys(mainMappings).filter(k => normHex(mainMappings[k]) === normHex(FN_HEX) && fnMappings[k]);
+        }
+
+        function checkFnConflicts() {
+            const conflicts = getFnConflicts();
+            const box = $("warnBox");
+            document.querySelectorAll(".key.conflict").forEach(k => k.classList.remove("conflict"));
+            conflicts.forEach(k => $(`key-${k}`)?.classList.add("conflict"));
+            box.hidden = conflicts.length === 0;
+            box.textContent = conflicts.length
+                ? `Fn conflict: ${conflicts.join(", ")} ${conflicts.length > 1 ? "are" : "is"} the Fn key but also ${conflicts.length > 1 ? "have" : "has"} an Fn-layer mapping. Fn will not work until you clear the Fn-layer mapping on ${conflicts.length > 1 ? "them" : "it"}.`
+                : "";
+            return conflicts;
         }
 
         function logToConsole(msg) {
-            const consoleBox = document.getElementById("consoleBox");
+            const consoleBox = $("consoleBox");
             const div = document.createElement("div");
             div.textContent = msg;
             consoleBox.appendChild(div);
             consoleBox.scrollTop = consoleBox.scrollHeight;
         }
 
-        function resetAppUI() {
-            fnMappings = {};
-            mainMappings = {};
-            rawFileContent = "";
-            selectedKeyId = null;
-            historyStack = [];
-            historyIndex = -1;
-            updateUndoRedoButtons();
-
-            document.getElementById("downloadBtn").disabled = true;
-            document.getElementById("fileInput").value = "";
-            document.getElementById("keymapNameInput").value = "";
-            document.getElementById("consoleBox").innerHTML = "Waiting for cfg.ini upload...";
-            document.getElementById("selectedKeyHeader").innerText = "Select a Key to Remap";
-            
-            document.getElementById("targetLayerSelect").disabled = true;
-            document.getElementById("presetSelect").disabled = true;
-            document.getElementById("hexInput").disabled = true;
-            document.getElementById("saveKeyBtn").disabled = true;
-            document.getElementById("clearKeyBtn").disabled = true;
-
-            updateKeyboardDisplayWithMappings();
-        }
-
-        function triggerDownload(filename, textContent) {
-            const blob = new Blob([textContent], { type: "text/plain" });
+        function triggerDownload(filename, data) {
+            const blob = new Blob([data], { type: "application/octet-stream" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
             a.download = filename;
+            document.body.appendChild(a);
             a.click();
-            URL.revokeObjectURL(url);
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
-        // Compile & Download (Supports both Main & FN Sections)
-        document.getElementById("downloadBtn").onclick = () => {
-            let lines = rawFileContent.split(/\r?\n/);
-            let newFileLines = [];
-            let inFNSection = false;
-            let inMainSection = false;
+        function keyNum(k) { return parseInt(k.slice(1), 10); }
+        function sortedEntries(obj) { return Object.entries(obj).sort((a, b) => keyNum(a[0]) - keyNum(b[0])); }
 
-            lines.forEach(line => {
-                let trimmed = line.trim();
+        // Builds the new cfg.ini. [FN] is rewritten in K1..K61 order; in [KEY] only the hex code of each line
+        // is replaced, so the coordinates and trailing numbers stay as they were. Everything else is untouched.
+        function compileCfg() {
+            const eol = rawFileContent.includes("\r\n") ? "\r\n" : "\n";
+            const out = [];
+            let section = "";
 
-                if (trimmed === "[MAIN]" || trimmed === "[KEYMAP]") {
-                    inMainSection = true;
-                    inFNSection = false;
-                    newFileLines.push(line);
-                    Object.entries(mainMappings).forEach(([k, v]) => {
-                        newFileLines.push(`${k}=${v}`);
-                    });
+            rawFileContent.split(/\r?\n/).forEach(line => {
+                const trimmed = line.trim();
+                const sec = sectionName(trimmed);
+                if (sec) {
+                    section = sec;
+                    out.push(line);
+                    if (sec === "FN") sortedEntries(fnMappings).forEach(([k, v]) => out.push(`${k}=${v}`));
                     return;
                 }
 
-                if (trimmed === "[FN]") {
-                    inFNSection = true;
-                    inMainSection = false;
-                    newFileLines.push(line);
-                    Object.entries(fnMappings).forEach(([k, v]) => {
-                        newFileLines.push(`${k}=${v}`);
-                    });
-                    return;
+                const keyMatch = trimmed.match(/^(K\d+)\s*=/);
+                if (keyMatch && !trimmed.startsWith(";")) {
+                    if (section === "FN") return;   // already written above
+                    if (MAIN_SECTIONS.includes(section) && mainMappings[keyMatch[1]]) {
+                        out.push(line.replace(TRIPLE_RE, mainMappings[keyMatch[1]]));
+                        return;
+                    }
                 }
-
-                if (trimmed.startsWith("[")) {
-                    inFNSection = false;
-                    inMainSection = false;
-                }
-
-                if ((inFNSection || inMainSection) && trimmed.includes("=") && !trimmed.startsWith(";")) {
-                    const k = trimmed.split("=")[0].trim();
-                    if (k.startsWith("K")) return;
-                }
-
-                newFileLines.push(line);
+                out.push(line);
             });
 
-            // 1. Download INI first
-            triggerDownload("cfg.ini", newFileLines.join("\r\n"));
-            logToConsole("Downloaded cfg.ini...");
+            const text = out.join(eol);
+            const bytes = new Uint8Array(text.length);
+            for (let i = 0; i < text.length; i++) bytes[i] = text.charCodeAt(i) & 0xFF;
+            return bytes;
+        }
 
-            // 2. Download TXT using Keymap Name input
-            setTimeout(() => {
-                const nameInput = document.getElementById("keymapNameInput").value.trim();
-                const customFileName = nameInput ? `${nameInput}.txt` : "redragon_k617_mods.txt";
-                
-                let modLines = ["[MAIN]"];
-                Object.entries(mainMappings).forEach(([k, v]) => {
-                    modLines.push(`${k}=${v}`);
-                });
-                modLines.push("\r\n[FN]");
-                Object.entries(fnMappings).forEach(([k, v]) => {
-                    modLines.push(`${k}=${v}`);
-                });
+        $("downloadBtn").onclick = () => {
+            const conflicts = getFnConflicts();
+            if (conflicts.length && !confirm(`Fn conflict on ${conflicts.join(", ")}: Fn will not work on the keyboard. Download anyway?`)) return;
+            triggerDownload("cfg.ini", compileCfg());
+            logToConsole("Downloaded cfg.ini. Replace the file in the OEM software folder, then press RESTORE there.");
+        };
 
-                triggerDownload(customFileName, modLines.join("\r\n"));
-                logToConsole(`Downloaded ${customFileName}...`);
-
-                // Reset App UI
-                setTimeout(() => {
-                    resetAppUI();
-                }, 800);
-            }, 1200);
+        $("saveModsBtn").onclick = () => {
+            const nameInput = $("keymapNameInput").value.trim().replace(/[\\/:*?"<>|]/g, "_");
+            const fileName = `${nameInput || "redragon_k617_mods"}.txt`;
+            const lines = ["[MAIN]"];
+            sortedEntries(mainMappings).forEach(([k, v]) => { if (isMainModified(k)) lines.push(`${k}=${v}`); });
+            lines.push("", "[FN]");
+            sortedEntries(fnMappings).forEach(([k, v]) => lines.push(`${k}=${v}`));
+            triggerDownload(fileName, lines.join("\r\n") + "\r\n");
+            logToConsole(`Saved ${fileName}`);
         };
 
         // Initial Render
